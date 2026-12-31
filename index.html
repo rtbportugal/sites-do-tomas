@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Sites do Tomás</title>
+    <meta name="description" content="Os 16 sites do Tomás num só lugar: notícias, meteorologia, sismos, piadas, jogos, música, histórias, curiosidades e muito mais." />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1d4ed8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1530" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Sites do Tomás" />
+    <meta name="application-name" content="Sites do Tomás" />
+    <!-- Ícone próprio: quatro quadrados coloridos, como os botões dos sites. -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231d4ed8'/%3E%3Crect x='28' y='28' width='56' height='56' rx='16' fill='%23f97316'/%3E%3Crect x='96' y='28' width='56' height='56' rx='16' fill='%23facc15'/%3E%3Crect x='28' y='96' width='56' height='56' rx='16' fill='%2322c55e'/%3E%3Crect x='96' y='96' width='56' height='56' rx='16' fill='%23ec4899'/%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%231d4ed8'/%3E%3Crect x='28' y='28' width='56' height='56' rx='16' fill='%23f97316'/%3E%3Crect x='96' y='28' width='56' height='56' rx='16' fill='%23facc15'/%3E%3Crect x='28' y='96' width='56' height='56' rx='16' fill='%2322c55e'/%3E%3Crect x='96' y='96' width='56' height='56' rx='16' fill='%23ec4899'/%3E%3C/svg%3E" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef4ff;
+        --surface: #ffffff;
+        --ink: #16233f;
+        --muted: #4b5b7d;
+        --line: #d7e2f5;
+        --hero-a: #1d4ed8;
+        --hero-b: #7c3aed;
+        --shadow: 0 6px 18px rgba(22, 35, 63, 0.10);
+        --shadow-hover: 0 12px 26px rgba(22, 35, 63, 0.16);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1530;
+          --surface: #16224a;
+          --ink: #f2f6ff;
+          --muted: #b9c6e4;
+          --line: #2a3a6b;
+          --hero-a: #1e40af;
+          --hero-b: #6d28d9;
+          --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+          --shadow-hover: 0 12px 26px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        line-height: 1.45;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 40px; }
+
+      /* ---- Cabeçalho ---- */
+      header {
+        margin: 0 -16px;
+        padding: 34px 20px 30px;
+        text-align: center;
+        color: #fff;
+        background:
+          radial-gradient(circle at 12% 18%, rgba(250, 204, 21, 0.55) 0 34px, transparent 35px),
+          radial-gradient(circle at 88% 12%, rgba(236, 72, 153, 0.55) 0 26px, transparent 27px),
+          radial-gradient(circle at 82% 88%, rgba(34, 197, 94, 0.50) 0 30px, transparent 31px),
+          radial-gradient(circle at 8% 90%, rgba(249, 115, 22, 0.55) 0 24px, transparent 25px),
+          linear-gradient(135deg, var(--hero-a), var(--hero-b));
+      }
+      .tiles { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; }
+      .tiles span { width: 26px; height: 26px; border-radius: 8px; display: block; }
+      .tiles span:nth-child(1) { background: #f97316; }
+      .tiles span:nth-child(2) { background: #facc15; }
+      .tiles span:nth-child(3) { background: #22c55e; }
+      .tiles span:nth-child(4) { background: #ec4899; }
+      h1 { margin: 0; font-size: clamp(2.1rem, 8vw, 3.4rem); line-height: 1.1; letter-spacing: -0.01em; }
+      header p { margin: 12px auto 0; max-width: 34rem; font-size: clamp(1.05rem, 4vw, 1.3rem); color: #e6eeff; }
+
+      /* ---- Botões dos sites ---- */
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 22px;
+      }
+      @media (min-width: 620px) { .grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 940px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+      a.site {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-height: 92px;
+        padding: 16px 18px;
+        background: var(--surface);
+        border: 2px solid var(--line);
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+        color: var(--ink);
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      }
+      a.site:hover, a.site:focus-visible {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+        border-color: var(--c);
+        outline: none;
+      }
+      a.site:active { transform: translateY(0) scale(0.99); }
+      .icon {
+        flex: 0 0 auto;
+        width: 60px; height: 60px;
+        display: grid; place-items: center;
+        font-size: 32px; line-height: 1;
+        border-radius: 18px;
+        background: var(--c-soft);
+      }
+      .text { flex: 1 1 auto; min-width: 0; }
+      .name { display: block; font-size: 1.28rem; font-weight: 800; line-height: 1.2; }
+      .desc { display: block; margin-top: 3px; font-size: 1rem; color: var(--muted); }
+      .arrow { flex: 0 0 auto; font-size: 1.7rem; font-weight: 800; color: var(--c); }
+
+      .c-orange { --c: #ea580c; --c-soft: #ffedd5; }
+      .c-teal   { --c: #0d9488; --c-soft: #ccfbf1; }
+      .c-blue   { --c: #2563eb; --c-soft: #dbeafe; }
+      .c-purple { --c: #9333ea; --c-soft: #f3e8ff; }
+      .c-red    { --c: #dc2626; --c-soft: #fee2e2; }
+      .c-green  { --c: #16a34a; --c-soft: #dcfce7; }
+      .c-yellow { --c: #ca8a04; --c-soft: #fef9c3; }
+      .c-pink   { --c: #db2777; --c-soft: #fce7f3; }
+      .c-indigo { --c: #4f46e5; --c-soft: #e0e7ff; }
+      @media (prefers-color-scheme: dark) {
+        .c-orange { --c-soft: #4a2a12; } .c-teal { --c-soft: #0c3a36; }
+        .c-blue { --c-soft: #1c3263; }   .c-purple { --c-soft: #3a2060; }
+        .c-red { --c-soft: #4d1a1a; }    .c-green { --c-soft: #14401f; }
+        .c-yellow { --c-soft: #4a3d08; } .c-pink { --c-soft: #4d1a33; }
+        .c-indigo { --c-soft: #26245c; }
+      }
+
+      .group-title { margin: 30px 2px 0; font-size: clamp(1.45rem, 6vw, 1.9rem); line-height: 1.2; }
+      .grid { margin-top: 14px; }
+
+      /* ---- Botão do YouTube ---- */
+      a.youtube {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        min-height: 84px;
+        margin-top: 18px;
+        padding: 18px 20px;
+        border-radius: 22px;
+        background: #e62117;
+        color: #fff;
+        text-decoration: none;
+        text-align: center;
+        box-shadow: var(--shadow);
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      }
+      a.youtube:hover, a.youtube:focus-visible {
+        background: #c81e12;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+        outline: 3px solid #fff;
+        outline-offset: -6px;
+      }
+      a.youtube:active { transform: scale(0.99); }
+      .play {
+        flex: 0 0 auto;
+        width: 52px; height: 38px;
+        display: grid; place-items: center;
+        background: #fff; color: #e62117;
+        border-radius: 10px;
+        font-size: 20px; line-height: 1;
+        padding-left: 3px;
+      }
+      .yt-text { text-align: left; }
+      .yt-name { display: block; font-size: 1.35rem; font-weight: 800; line-height: 1.2; }
+      .yt-desc { display: block; margin-top: 2px; font-size: 1rem; color: #ffe3e0; }
+
+      /* ---- Pôr no ecrã principal ---- */
+      .home {
+        margin-top: 34px;
+        padding: 24px 20px 8px;
+        background: var(--surface);
+        border: 2px solid var(--line);
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+      }
+      .home h2 { margin: 0; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.2; }
+      .home .intro { margin: 10px 0 0; font-size: 1.05rem; color: var(--muted); }
+      .steps-grid { display: grid; grid-template-columns: 1fr; gap: 8px 28px; margin-top: 8px; }
+      @media (min-width: 720px) { .steps-grid { grid-template-columns: 1fr 1fr; } }
+      .steps h3 { margin: 18px 0 10px; font-size: 1.2rem; }
+      .steps ol { margin: 0 0 16px; padding: 0; list-style: none; counter-reset: passo; }
+      .steps li {
+        counter-increment: passo;
+        position: relative;
+        padding: 10px 0 10px 52px;
+        font-size: 1.05rem;
+        border-top: 1px solid var(--line);
+      }
+      .steps li:first-child { border-top: 0; }
+      .steps li::before {
+        content: counter(passo);
+        position: absolute;
+        left: 0; top: 8px;
+        width: 36px; height: 36px;
+        display: grid; place-items: center;
+        border-radius: 50%;
+        background: var(--hero-a);
+        color: #fff;
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+      .steps b { font-weight: 800; }
+
+      footer {
+        margin-top: 30px;
+        text-align: center;
+        font-size: 1rem;
+        color: var(--muted);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        a.site, a.youtube { transition: none; }
+        a.site:hover, a.youtube:hover { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="tiles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <h1>Sites do Tomás</h1>
+        <p>Todos os meus 16 sites num só lugar.<br />Toca num botão para abrir o site.</p>
+      </header>
+
+      <main>
+        <h2 class="group-title">📰 Notícias e tempo</h2>
+        <nav class="grid" aria-label="📰 Notícias e tempo">
+          <a class="site c-orange" href="https://rtbportugal.github.io/rtb-portugal/">
+            <span class="icon" aria-hidden="true">📰</span>
+            <span class="text">
+              <span class="name">RTB Portugal</span>
+              <span class="desc">Notícias e meteorologia de 22 cidades.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="site c-blue" href="https://rtbportugal.github.io/meteorologia-do-tomas/">
+            <span class="icon" aria-hidden="true">☀️</span>
+            <span class="text">
+              <span class="name">Meteorologia</span>
+              <span class="desc">O tempo em 22 cidades. Toca numa cidade para veres mais.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="site c-red" href="https://sismos-do-tomas.netlify.app/">
+            <span class="icon" aria-hidden="true">🌋</span>
+            <span class="text">
+              <span class="name">Sismos</span>
+              <span class="desc">Os sismos recentes e o que fazer num sismo.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+        </nav>
+
+        <h2 class="group-title">🎉 Diversão</h2>
+        <nav class="grid" aria-label="🎉 Diversão">
+          <a class="site c-yellow" href="https://piadas-do-tomas.netlify.app/">
+            <span class="icon" aria-hidden="true">😂</span>
+            <span class="text">
+              <span class="name">Piadas</span>
+              <span class="desc">Piadas para rires muito.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="site c-pink" href="https://jogos-do-tomas.netlify.app/">
+            <span class="icon" aria-hidden="true">🎮</span>
+            <span class="text">
+              <span class="name">Jogos Divertidos</span>
+              <span class="desc">Jogos para te divertires.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="site c-indigo" href="https://musica-do-tomas.netlify.app/">
+            <span class="icon" aria-hidden="true">🎵</span>
+            <span class="text">
+              <span class="name">Música</span>
+              <span class="desc">Música para ouvires todos os dias.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="site c-purple" href="https://sons-do-tomas.netlify.app/">
+            <span class="icon" aria-hidden="true">🔊</span>
+            <span class="text">
+              <span class="name">Sons</span>
+              <span class="desc">Sons engraçados, animais, piano e tambores.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="site c-teal" href="https://rtbportugal.github.io/colorir-do-tomas/">
+            <span class="icon" aria-hidden="true">🎨</span>
+            <span class="text">
+              <span class="name">Desenhos para Colorir</span>
+              <span class="desc">Desenhos bonitos para colorires.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="site c-orange" href="https://rtbportugal.github.io/historias-do-tomas/">
+            <span class="icon" aria-hidden="true">📖</span>
+            <span class="text">
+              <span class="name">Histórias</span>
+              <span class="desc">Histórias para leres e ouvires.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="site c-purple" href="https://cinema-e-series-tomas.netlify.app/">
+            <span class="icon" aria-hidden="true">🎬</span>
+            <span class="text">
+              <span class="name">Cinema e Séries</span>
+              <span class="desc">Filmes e séries bons para veres.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+        </nav>
+
+        <h2 class="group-title">🌍 Aprender</h2>
+        <nav class="grid" aria-label="🌍 Aprender">
+          <a class="site c-teal" href="https://curiosidades-do-mundo.netlify.app/">
+            <span class="icon" aria-hidden="true">🌍</span>
+            <span class="text">
+              <span class="name">Curiosidades do Mundo</span>
+              <span class="desc">Coisas incríveis e surpreendentes do mundo.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="site c-blue" href="https://aprender-ingles-tomas.netlify.app/">
+            <span class="icon" aria-hidden="true">🇬🇧</span>
+            <span class="text">
+              <span class="name">Aprender Inglês</span>
+              <span class="desc">Aprende palavras e frases em inglês.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="site c-green" href="https://animais-do-tomas.netlify.app/">
+            <span class="icon" aria-hidden="true">🐶</span>
+            <span class="text">
+              <span class="name">Animais</span>
+              <span class="desc">Descobre os animais e os sons deles.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="site c-blue" href="https://oceanos-do-tomas.netlify.app/">
+            <span class="icon" aria-hidden="true">🌊</span>
+            <span class="text">
+              <span class="name">Oceanos e Mar</span>
+              <span class="desc">O mar, os peixes e os oceanos.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="site c-green" href="https://futebol-e-desporto-tomas.netlify.app/">
+            <span class="icon" aria-hidden="true">⚽</span>
+            <span class="text">
+              <span class="name">Futebol e Desporto</span>
+              <span class="desc">Futebol e outros desportos.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+
+          <a class="site c-red" href="https://receitas-do-tomas.netlify.app/">
+            <span class="icon" aria-hidden="true">🍳</span>
+            <span class="text">
+              <span class="name">Receitas</span>
+              <span class="desc">Receitas boas e fáceis de fazer.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+        </nav>
+
+
+        <a class="youtube" href="https://youtube.com/@rtbportugal">
+          <span class="play" aria-hidden="true">▶</span>
+          <span class="yt-text">
+            <span class="yt-name">RTB Portugal no YouTube</span>
+            <span class="yt-desc">Vê os vídeos do meu canal.</span>
+          </span>
+        </a>
+
+        <section class="home" aria-labelledby="ecra-principal">
+          <h2 id="ecra-principal">📱 Pôr no ecrã principal</h2>
+          <p class="intro">Assim ficas com um ícone no telemóvel e abres esta página como uma aplicação. É fácil, segue os passos:</p>
+
+          <div class="steps-grid">
+            <div class="steps">
+              <h3>🍎 iPhone (Safari)</h3>
+              <ol>
+                <li>Abre esta página no <b>Safari</b>.</li>
+                <li>Toca no botão de <b>partilhar</b> (o quadrado com uma seta para cima).</li>
+                <li>Toca em <b>«Adicionar ao ecrã principal»</b>.</li>
+                <li>Toca em <b>«Adicionar»</b>. Pronto! Já tens o ícone no ecrã principal.</li>
+              </ol>
+            </div>
+
+            <div class="steps">
+              <h3>🤖 Android (Chrome)</h3>
+              <ol>
+                <li>Abre esta página no <b>Chrome</b>.</li>
+                <li>Toca nos <b>três pontinhos</b> no canto do ecrã.</li>
+                <li>Toca em <b>«Adicionar ao ecrã principal»</b> (ou «Instalar aplicação»).</li>
+                <li>Toca em <b>«Adicionar»</b>. Pronto! Já tens o ícone no ecrã principal.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>Feito por Tomás Barbosa ❤️</footer>
+    </div>
+  </body>
+</html>
